@@ -69,9 +69,14 @@
       gap: 12px;
       margin-bottom: 20px;
     }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
     .search-box {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 44px 12px 16px;
       border: 1px solid var(--border);
       border-radius: 12px;
       font-size: 0.95rem;
@@ -83,6 +88,20 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(122, 92, 67, 0.12);
     }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+    .clear-btn.visible { display: inline-block; }
 
     .tabs {
       display: flex;
@@ -117,6 +136,15 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 12px;
+    }
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
     }
     .song-card {
       background: var(--card);
@@ -254,7 +282,10 @@
 
   <main class="container">
     <div class="controls">
-      <input id="searchInput" class="search-box" type="text" placeholder="곡 제목, 가수, 가사 키워드로 검색하세요 (예: 사랑은 참으로 버리는 것, 무화과, 아버지의 마음)" />
+      <div class="search-wrap">
+        <input id="searchInput" class="search-box" type="text" placeholder="곡 제목, 가수, 가사 키워드로 검색하세요 (예: 사랑은 참으로 버리는 것, 무화과, 아버지의 마음)" />
+        <button id="clearSearchBtn" class="clear-btn" type="button">지우기 ✕</button>
+      </div>
       <div class="tabs" id="tabContainer"></div>
     </div>
     <div class="stats" id="statsText"></div>
@@ -381,9 +412,10 @@
       { era: "1990년대", title: "성령이여 임하소서", note: "오소서 진리의 성령님" },
       { era: "1990년대", title: "주가 보이신 생명의 길", note: "시편 16편" },
 
-      // 2000년대 (20곡)
+      // 2000년대 (21곡)
       { era: "2000년대", title: "아버지의 마음", note: "유은성" },
       { era: "2000년대", title: "십자가의 길", note: "헌신·결단 명곡" },
+      { era: "2000년대", title: "십자가의 길 순교자의 삶", note: "헌신·결단 찬양" },
       { era: "2000년대", title: "십자가의 전달자", note: "소망의바다" },
       { era: "2000년대", title: "사명", note: "동방현주" },
       { era: "2000년대", title: "불을 내려 주소서", note: "디사이플스" },
@@ -455,6 +487,7 @@
     const tabContainer = document.getElementById("tabContainer");
     const songGrid = document.getElementById("songGrid");
     const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const statsText = document.getElementById("statsText");
     const nowEra = document.getElementById("nowEra");
     const nowTitle = document.getElementById("nowTitle");
@@ -471,6 +504,10 @@
       return `https://www.google.com/search?q=${q}`;
     }
 
+    function syncClearBtn() {
+      clearSearchBtn.classList.toggle("visible", searchInput.value.trim().length > 0);
+    }
+
     function selectSong(song, key) {
       selectedSongKey = key;
       nowEra.textContent = song.era + (song.note ? ` · ${song.note}` : "");
@@ -484,13 +521,17 @@
       tabContainer.innerHTML = "";
       eras.forEach(era => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "tab-btn" + (activeEra === era ? " active" : "");
         const count = era === "전체" ? songs.length : songs.filter(s => s.era === era).length;
         btn.textContent = `${era} (${count})`;
         btn.onclick = () => {
           activeEra = era;
+          searchInput.value = "";
+          syncClearBtn();
           renderTabs();
           renderSongs();
+          songGrid.scrollIntoView({ behavior: "smooth", block: "nearest" });
         };
         tabContainer.appendChild(btn);
       });
@@ -499,7 +540,7 @@
     function renderSongs() {
       const query = searchInput.value.trim().toLowerCase();
       const filtered = songs.filter(song => {
-        const matchEra = activeEra === "전체" || song.era === activeEra;
+        const matchEra = query ? true : (activeEra === "전체" || song.era === activeEra);
         const matchQuery =
           !query ||
           song.title.toLowerCase().includes(query) ||
@@ -508,8 +549,18 @@
         return matchEra && matchQuery;
       });
 
-      statsText.textContent = `총 ${filtered.length}곡이 표시되고 있습니다.`;
+      if (query) {
+        statsText.textContent = `"${searchInput.value.trim()}" 검색 결과: 총 ${filtered.length}곡 (시대 탭을 누르면 해당 시대 전체 목록으로 돌아갑니다.)`;
+      } else {
+        statsText.textContent = `${activeEra} · 총 ${filtered.length}곡이 표시되고 있습니다.`;
+      }
+
       songGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        songGrid.innerHTML = `<div class="empty-box">일치하는 찬양이 없습니다. 다른 키워드로 검색하거나 시대 탭을 눌러보세요.</div>`;
+        return;
+      }
 
       filtered.forEach((song, idx) => {
         const key = `${song.era}-${song.title}-${idx}`;
@@ -539,7 +590,18 @@
       selectSong({ era, title, note }, key);
     };
 
-    searchInput.addEventListener("input", renderSongs);
+    searchInput.addEventListener("input", () => {
+      syncClearBtn();
+      renderSongs();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      syncClearBtn();
+      renderSongs();
+      searchInput.focus();
+    });
+
     renderTabs();
     renderSongs();
   </script>
