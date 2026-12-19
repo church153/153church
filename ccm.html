@@ -490,9 +490,22 @@
     const nowSheetBtn = document.getElementById("nowSheetBtn");
 
     function getYtUrl(song) {
-      const q = encodeURIComponent(`${song.title}${song.note && song.era !== "주일학교" ? song.note : "찬양"}`);
-      return `https://www.youtube.com/results?search_query=${q}`; }  function getSheetUrl(song) { const q = encodeURIComponent(`${song.title} 악보`);
-      return `https://www.google.com/search?q=${q}`; }  function syncClearBtn() { clearSearchBtn.classList.toggle("visible", searchInput.value.trim().length > 0); }  function selectSong(song, key) { selectedSongKey = key; nowEra.textContent = song.era + (song.note ? ` · ${song.note}` : "");
+      const q = encodeURIComponent(`${song.title} ${song.note && song.era !== "주일학교" ? song.note : "찬양"}`);
+      return `https://www.youtube.com/results?search_query=${q}`;
+    }
+
+    function getSheetUrl(song) {
+      const q = encodeURIComponent(`${song.title} 악보`);
+      return `https://www.google.com/search?q=${q}`;
+    }
+
+    function syncClearBtn() {
+      clearSearchBtn.classList.toggle("visible", searchInput.value.trim().length > 0);
+    }
+
+    function selectSong(song, key) {
+      selectedSongKey = key;
+      nowEra.textContent = song.era + (song.note ? ` · ${song.note}` : "");
       nowTitle.textContent = song.title;
       nowYtBtn.href = getYtUrl(song);
       nowSheetBtn.href = getSheetUrl(song);
@@ -540,4 +553,52 @@
       songGrid.innerHTML = "";
 
       if (filtered.length === 0) {
-        songGrid.innerHTML = `<div class="empty-box">일치하는 찬양이 없습니다. 다른 키워드로 검색하거나 시대 탭을 눌러보세요
+        songGrid.innerHTML = `<div class="empty-box">일치하는 찬양이 없습니다. 다른 키워드로 검색하거나 시대 탭을 눌러보세요.</div>`;
+        return;
+      }
+
+      filtered.forEach((song, idx) => {
+        const key = `${song.era}-${song.title}-${idx}`;
+        const card = document.createElement("div");
+        card.className = "song-card" + (selectedSongKey === key ? " selected" : "");
+        card.onclick = () => selectSong(song, key);
+
+        const ytUrl = getYtUrl(song);
+        const sheetUrl = getSheetUrl(song);
+
+        card.innerHTML = `
+          <div>
+            <span class="badge">${song.era}</span>
+            <h3 class="song-title">${song.title}</h3>
+            <p class="song-note">${song.note}</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="${ytUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); selectSongByData('${song.era.replace(/'/g, "\\'")}', '${song.title.replace(/'/g, "\\'")}', '${song.note.replace(/'/g, "\\'")}', '${key.replace(/'/g, "\\'")}');">듣기 ▶</a>
+            <a class="btn" href="${sheetUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">악보 찾기 🎼</a>
+          </div>
+        `;
+        songGrid.appendChild(card);
+      });
+    }
+
+    window.selectSongByData = (era, title, note, key) => {
+      selectSong({ era, title, note }, key);
+    };
+
+    searchInput.addEventListener("input", () => {
+      syncClearBtn();
+      renderSongs();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      syncClearBtn();
+      renderSongs();
+      searchInput.focus();
+    });
+
+    renderTabs();
+    renderSongs();
+  </script>
+</body>
+</html>
