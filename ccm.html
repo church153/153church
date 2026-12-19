@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>153교회 | 추억과 은혜의 찬양관</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #2c2623;
+      --muted: #6e655f;
+      --accent: #7a5c43;
+      --accent-hover: #5e4531;
+      --accent-soft: #efe7dc;
+      --border: #e6dfd5;
+      --shadow: 0 4px 14px rgba(44, 38, 35, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 110px;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+    }
+    .back-link:hover { background: var(--accent-soft); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 92, 67, 0.12);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--accent-soft); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .stats {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .song-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .song-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .song-card.selected {
+      border-color: var(--accent);
+      background: #fdfaf5;
+      box-shadow: 0 0 0 2px rgba(122, 92, 67, 0.2);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .song-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+    .song-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-soft); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* 하단 고정 연동 플레이어 바 */
+    .player-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(44, 38, 35, 0.08);
+      padding: 12px 16px;
+      z-index: 100;
+    }
+    .player-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .now-info {
+      min-width: 200px;
+    }
+    .now-label {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .now-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .player-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .player-actions a {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-yt {
+      background: #c4302b;
+      color: #fff;
+    }
+    .btn-yt:hover { background: #a82420; }
+    .btn-sheet {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-sheet:hover { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>153교회 추억과 은혜의 찬양관</h1>
+    <p>어린 시절 주일학교 찬양부터 1970~2020년대 청년부 복음성가까지, 곡을 누르면 듣기와 악보가 바로 연결됩니다.</p>
+    <a class="back-link" href="index.html">← 교회 홈으로 돌아가기</a>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input id="searchInput" class="search-box" type="text" placeholder="곡 제목, 가수, 가사 키워드로 검색하세요 (예: 사랑은 참으로 버리는 것, 무화과, 아버지의 마음)" />
+      <div class="tabs" id="tabContainer"></div>
+    </div>
+    <div class="stats" id="statsText"></div>
+    <div class="song-grid" id="songGrid"></div>
+  </main>
+
+  <div class="player-bar">
+    <div class="player-inner">
+      <div class="now-info">
+        <div class="now-label" id="nowEra">선택된 곡 없음</div>
+        <p class="now-title" id="nowTitle">아래에서 찬양을 선택해 주세요</p>
+      </div>
+      <div class="player-actions">
+        <a id="nowYtBtn" class="btn-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">유튜브로 듣기 ▶</a>
+        <a id="nowSheetBtn" class="btn-sheet" href="https://www.akbonara.co.kr/" target="_blank" rel="noopener noreferrer">악보 찾기 🎼</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const songs = [
+      // 주일학교 & 어린이 추억의 찬양 (개사곡 포함)
+      { era: "주일학교", title: "예수님이 내 마음에", note: "동요 개사 (원곡: 텔레비전에 내가 나왔으면)" },
+      { era: "주일학교", title: "반짝반짝 작은 별", note: "동요 개사 (예수님은 날 사랑해)" },
+      { era: "주일학교", title: "곰 세 마리", note: "동요 개사 (예수님 한 분이 내 안에 계셔)" },
+      { era: "주일학교", title: "산토끼", note: "동요 개사 (교회로 가느냐 예수님 만나러)" },
+      { era: "주일학교", title: "나비야", note: "동요 개사 (주님께 감사해)" },
+      { era: "주일학교", title: "비행기", note: "동요 개사 (떴다 떴다 예수님)" },
+      { era: "주일학교", title: "학교 종이 땡땡땡", note: "동요 개사 (교회 종이 땡땡땡)" },
+      { era: "주일학교", title: "돈으로도 못가요", note: "하나님 나라 구원 찬양" },
+      { era: "주일학교", title: "나는 구원 열차 올라타고서", note: "주일학교 애창 율동 찬양" },
+      { era: "주일학교", title: "나는 왕자다", note: "하나님 나라의 왕자다" },
+      { era: "주일학교", title: "내게 강 같은 평화", note: "넘치네 넘치네" },
+      { era: "주일학교", title: "싹트네", note: "싹터요 내 마음에 사랑이" },
+      { era: "주일학교", title: "흰 구름 뭉개뭉개", note: "하늘나라 가고 싶어요" },
+      { era: "주일학교", title: "예수님이 말씀하시니", note: "물이 변하여 포도주 됐네" },
+      { era: "주일학교", title: "아름다운 마음들이 모여서", note: "주의 은혜 나누며" },
+      { era: "주일학교", title: "똑똑똑 문 좀 열어주세요", note: "주일학교 율동 찬양" },
+      { era: "주일학교", title: "예수님 찬양 예수님 찬양", note: "주일학교 대표 율동" },
+      { era: "주일학교", title: "천국에 들어가는 길은 예수님 뿐이지요", note: "구원의 길 어린이 찬양" },
+      { era: "주일학교", title: "예수님 맞을 준비됐나", note: "재림 소망 율동 찬양" },
+      { era: "주일학교", title: "예수께로 가면", note: "주일학교 고전 명곡" },
+      { era: "주일학교", title: "저 높은 우주에 천국을 만들면", note: "추억의 주일학교 찬양" },
+      { era: "주일학교", title: "그 나라 갈 때에", note: "천국 소망 찬양" },
+      { era: "주일학교", title: "햇빛보다 더 밝은 곳 내 집 있네", note: "어린이 천국 찬양" },
+      { era: "주일학교", title: "사막에 샘이 넘쳐 흐르리라", note: "주일학교·청년부 애창" },
+      { era: "주일학교", title: "성경목록가", note: "창세기 출애굽기 레위기 민수기 신명기" },
+      { era: "주일학교", title: "사랑은 참으로 버리는 것", note: "주일학교·어린이 애창" },
+      { era: "주일학교", title: "예수보다 더 좋은 친구 없네", note: "주일학교·청년부 애창" },
+      { era: "주일학교", title: "예수 사랑하심은", note: "주일학교 기본 찬송" },
+      { era: "주일학교", title: "예수 믿으세요", note: "천국 가려면 예수 믿으세요" },
+      { era: "주일학교", title: "랄랄라", note: "랄랄라 주를 찬양해" },
+      { era: "주일학교", title: "죄짐 맡은 우리 구주", note: "어린이·어른 공통 애창" },
+      { era: "주일학교", title: "하나님의 나팔 소리", note: "주일학교 단골 찬송" },
+      { era: "주일학교", title: "저 들 밖에 한밤중에", note: "성탄절 합창 단골곡" },
+      { era: "주일학교", title: "하늘에 계신 우리 아버지", note: "주기도문 송" },
+
+      // 1970년대 (20곡)
+      { era: "1970년대", title: "괴로울 때 주님의 얼굴 보라", note: "통기타·포크 감성" },
+      { era: "1970년대", title: "이 세상에 근심된 일이 많고", note: "초기 복음성가" },
+      { era: "1970년대", title: "내일 일은 난 몰라요", note: "신앙 고백 고전" },
+      { era: "1970년대", title: "사랑의 종소리", note: "포크 복음성가" },
+      { era: "1970년대", title: "실로암", note: "수련회·캠프파이어 필수" },
+      { era: "1970년대", title: "저 높은 곳을 향하여", note: "청년부 애창" },
+      { era: "1970년대", title: "오늘 집을 나서기 전", note: "기도 찬양" },
+      { era: "1970년대", title: "작은 불꽃 하나가", note: "성령의 불길" },
+      { era: "1970년대", title: "눈을 들어 산을 보라", note: "시편 121편" },
+      { era: "1970년대", title: "주의 은혜가 내게 족하네", note: "고전 복음성가" },
+      { era: "1970년대", title: "주님 가신 길", note: "헌신 찬양" },
+      { era: "1970년대", title: "엠마오로 가는 두 제자", note: "포크 복음성가" },
+      { era: "1970년대", title: "왜 날 사랑하나", note: "은혜 고백" },
+      { era: "1970년대", title: "내 진정 사모하는", note: "청년 애창" },
+      { era: "1970년대", title: "사랑의 나눔 있는 곳에", note: "교제 찬양" },
+      { era: "1970년대", title: "주님 뜻대로 살기로 했네", note: "결단 찬양" },
+      { era: "1970년대", title: "주의 말씀은 내 발의 등이요", note: "말씀 찬양" },
+      { era: "1970년대", title: "나의 사랑 나의 어여쁜 자여", note: "아가서 모티브" },
+      { era: "1970년대", title: "주님은 나의 목자시니", note: "시편 23편" },
+      { era: "1970년대", title: "성령이 오셨네", note: "초기 복음성가 버전" },
+
+      // 1980년대 (22곡)
+      { era: "1980년대", title: "손을 높이 들고 주를 찬양", note: "경배와 찬양 대표곡" },
+      { era: "1980년대", title: "무화과 나뭇잎이 마르고", note: "하박국 3:17-18" },
+      { era: "1980년대", title: "주님 손잡고 일어서세요", note: "경배와 찬양" },
+      { era: "1980년대", title: "나의 등 뒤에서", note: "위로의 명곡" },
+      { era: "1980년대", title: "나 주의 믿음 갖고", note: "결단 찬양" },
+      { era: "1980년대", title: "예수 안에 있는 나에게", note: "찬양 집회 단골" },
+      { era: "1980년대", title: "목마른 사슴", note: "시편 42편" },
+      { era: "1980년대", title: "사랑은", note: "사랑은 언제나 오래 참고" },
+      { era: "1980년대", title: "주님의 마음을 본받는 자", note: "성화 찬양" },
+      { era: "1980년대", title: "우리 보좌 앞에 모였네", note: "경배와 찬양" },
+      { era: "1980년대", title: "찬양하세", note: "찬양하세 왕께" },
+      { era: "1980년대", title: "예수 이름 높이세", note: "선포 찬양" },
+      { era: "1980년대", title: "구주 예수 의지함이", note: "경배와 찬양 편곡" },
+      { era: "1980년대", title: "주만 바라볼지라", note: "다윗과 요나단" },
+      { era: "1980년대", title: "아버지 사랑합니다", note: "예배 도입" },
+      { era: "1980년대", title: "나의 힘이 되신 여호와여", note: "시편 18편" },
+      { era: "1980년대", title: "주 여호와는 광대하시도다", note: "경배와 찬양" },
+      { era: "1980년대", title: "내 마음의 한 자리", note: "고백 찬양" },
+      { era: "1980년대", title: "평화를 너에게 주노라", note: "축복 찬양" },
+      { era: "1980년대", title: "예수님이 좋은걸", note: "기쁨의 찬양" },
+      { era: "1980년대", title: "주는 나의 피난처", note: "신뢰 고백" },
+      { era: "1980년대", title: "이 산지를 내게 주소서", note: "갈렙의 고백" },
+
+      // 1990년대 (21곡)
+      { era: "1990년대", title: "위대하고 강하신 주님", note: "경배와 찬양 / 선포 찬양" },
+      { era: "1990년대", title: "부흥", note: "이 땅의 황무함을 보소서" },
+      { era: "1990년대", title: "내 눈 주의 영광을 보네", note: "예수전도단" },
+      { era: "1990년대", title: "당신은 사랑받기 위해 태어난 사람", note: "대표 축복송" },
+      { era: "1990년대", title: "야곱의 축복", note: "축복송" },
+      { era: "1990년대", title: "나로부터 시작되리", note: "소리엘" },
+      { era: "1990년대", title: "아주 먼 옛날", note: "고백 명곡" },
+      { era: "1990년대", title: "누군가 널 위해 기도하네", note: "중보·위로" },
+      { era: "1990년대", title: "주는 평화", note: "경배와 찬양" },
+      { era: "1990년대", title: "보라 너희는 두려워 말고", note: "선포 찬양" },
+      { era: "1990년대", title: "내 안에 사는 이", note: "예수 그리스도니" },
+      { era: "1990년대", title: "주를 향한 나의 사랑을", note: "고백 찬양" },
+      { era: "1990년대", title: "내 구주 예수님", note: "Shout to the Lord" },
+      { era: "1990년대", title: "희망의 노래", note: "청년 CCM" },
+      { era: "1990년대", title: "주가 일하시네", note: "원곡 감성" },
+      { era: "1990년대", title: "너는 내 것이라", note: "하나님의 자녀" },
+      { era: "1990년대", title: "약할 때 강함 되시네", note: "대표 은혜곡" },
+      { era: "1990년대", title: "예수 닮기를", note: "헌신 고백" },
+      { era: "1990년대", title: "나의 만족과 유익을 위해", note: "내려놓음" },
+      { era: "1990년대", title: "성령이여 임하소서", note: "오소서 진리의 성령님" },
+      { era: "1990년대", title: "주가 보이신 생명의 길", note: "시편 16편" },
+
+      // 2000년대 (20곡)
+      { era: "2000년대", title: "아버지의 마음", note: "유은성" },
+      { era: "2000년대", title: "십자가의 길", note: "헌신·결단 명곡" },
+      { era: "2000년대", title: "십자가의 전달자", note: "소망의바다" },
+      { era: "2000년대", title: "사명", note: "동방현주" },
+      { era: "2000년대", title: "불을 내려 주소서", note: "디사이플스" },
+      { era: "2000년대", title: "새 힘 얻으리", note: "예수전도단" },
+      { era: "2000년대", title: "내 마음을 가득 채운", note: "옹기장이" },
+      { era: "2000년대", title: "날마다", note: "예수전도단" },
+      { era: "2000년대", title: "주와 같이 길 가는 것", note: "어노인팅" },
+      { era: "2000년대", title: "하나님의 은혜", note: "조은아" },
+      { era: "2000년대", title: "나를 지으신 이가 하나님", note: "고백 찬양" },
+      { era: "2000년대", title: "부르신 곳에서", note: "마커스" },
+      { era: "2000년대", title: "은혜로다", note: "예수전도단" },
+      { era: "2000년대", title: "감사함으로", note: "마커스" },
+      { era: "2000년대", title: "예수보다 더 큰 사랑", note: "어노인팅" },
+      { era: "2000년대", title: "전심으로", note: "힐송 번역곡" },
+      { era: "2000년대", title: "내 삶은 주의 것", note: "김명선" },
+      { era: "2000년대", title: "주님 내게 선하신 분", note: "어노인팅" },
+      { era: "2000년대", title: "주의 아름다움은 말로 다 형언할 수 없고", note: "경배 찬양" },
+      { era: "2000년대", title: "나의 가장 낮은 마음", note: "낮아짐의 고백" },
+
+      // 2010년대 (20곡)
+      { era: "2010년대", title: "하늘 위에 주님 밖에", note: "제이어스" },
+      { era: "2010년대", title: "내 모습 이대로", note: "제이어스" },
+      { era: "2010년대", title: "시선", note: "내게로부터 눈을 들어" },
+      { era: "2010년대", title: "주님은 아시네", note: "어노인팅" },
+      { era: "2010년대", title: "오직 예수뿐이네", note: "마커스워십" },
+      { era: "2010년대", title: "나는 주만 높이리", note: "마커스" },
+      { era: "2010년대", title: "꽃들도", note: "마커스워십 / 히즈윌" },
+      { era: "2010년대", title: "광야를 지나며", note: "히즈윌" },
+      { era: "2010년대", title: "주님 말씀하시면", note: "어노인팅" },
+      { era: "2010년대", title: "시간을 뚫고", note: "위러브" },
+      { era: "2010년대", title: "기뻐하며 승리의 노래 부르리", note: "모던 워십" },
+      { era: "2010년대", title: "여호와께 돌아가자", note: "제이어스" },
+      { era: "2010년대", title: "그 사랑", note: "마커스워십" },
+      { era: "2010년대", title: "주의 은혜라", note: "내 평생 살아온 길" },
+      { era: "2010년대", title: "온 맘 다해", note: "어노인팅" },
+      { era: "2010년대", title: "마라나타", note: "소진영" },
+      { era: "2010년대", title: "예배합니다", note: "어노인팅 / 마커스" },
+      { era: "2010년대", title: "나의 예배를 받으소서", note: "모던 워십" },
+      { era: "2010년대", title: "주께 가까이", note: "제이어스 / 어노인팅" },
+      { era: "2010년대", title: "예수, 늘 함께 하시네", note: "마커스워십" },
+
+      // 2020년대 (20곡)
+      { era: "2020년대", title: "은혜", note: "손경민" },
+      { era: "2020년대", title: "행복", note: "손경민" },
+      { era: "2020년대", title: "충만", note: "손경민" },
+      { era: "2020년대", title: "오라 우리가", note: "위러브" },
+      { era: "2020년대", title: "낮은 곳으로", note: "위러브" },
+      { era: "2020년대", title: "하나님의 사랑이", note: "위러브" },
+      { era: "2020년대", title: "내 영혼은 안전합니다", note: "어노인팅" },
+      { era: "2020년대", title: "주의 나라가 임할 때", note: "아이자야씩스티원" },
+      { era: "2020년대", title: "나는 믿네", note: "피아워십" },
+      { era: "2020년대", title: "그 사랑이 내려와", note: "아이자야씩스티원" },
+      { era: "2020년대", title: "나의 예배를 받으소서", note: "피아워십" },
+      { era: "2020년대", title: "주와 함께라면", note: "위러브 / 아이자야씩스티원" },
+      { era: "2020년대", title: "어둔 날 다 지나고", note: "아이자야씩스티원" },
+      { era: "2020년대", title: "주를 예배하는 것", note: "피아워십" },
+      { era: "2020년대", title: "주의 손에 나의 손을 포개고", note: "회중 애창" },
+      { era: "2020년대", title: "오늘 이곳에 계신 성령님", note: "어노인팅" },
+      { era: "2020년대", title: "감사", note: "손경민" },
+      { era: "2020년대", title: "선한 능력으로", note: "본회퍼 시 / 최근 애창" },
+      { era: "2020년대", title: "하나님의 열심", note: "히즈윌 / 러빔" },
+      { era: "2020년대", title: "예수 피를 힘입어", note: "청년·회중 집회" }
+    ];
+
+    const eras = ["전체", "주일학교", "1970년대", "1980년대", "1990년대", "2000년대", "2010년대", "2020년대"];
+    let activeEra = "전체";
+    let selectedSongKey = null;
+
+    const tabContainer = document.getElementById("tabContainer");
+    const songGrid = document.getElementById("songGrid");
+    const searchInput = document.getElementById("searchInput");
+    const statsText = document.getElementById("statsText");
+    const nowEra = document.getElementById("nowEra");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowYtBtn = document.getElementById("nowYtBtn");
+    const nowSheetBtn = document.getElementById("nowSheetBtn");
+
+    function getYtUrl(song) {
+      const q = encodeURIComponent(`${song.title} ${song.note && song.era !== "주일학교" ? song.note : "찬양"}`);
+      return `https://www.youtube.com/results?search_query=${q}`;
+    }
+
+    function getSheetUrl(song) {
+      const q = encodeURIComponent(`${song.title} 악보`);
+      return `https://www.google.com/search?q=${q}`;
+    }
+
+    function selectSong(song, key) {
+      selectedSongKey = key;
+      nowEra.textContent = song.era + (song.note ? ` · ${song.note}` : "");
+      nowTitle.textContent = song.title;
+      nowYtBtn.href = getYtUrl(song);
+      nowSheetBtn.href = getSheetUrl(song);
+      renderSongs();
+    }
+
+    function renderTabs() {
+      tabContainer.innerHTML = "";
+      eras.forEach(era => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (activeEra === era ? " active" : "");
+        const count = era === "전체" ? songs.length : songs.filter(s => s.era === era).length;
+        btn.textContent = `${era} (${count})`;
+        btn.onclick = () => {
+          activeEra = era;
+          renderTabs();
+          renderSongs();
+        };
+        tabContainer.appendChild(btn);
+      });
+    }
+
+    function renderSongs() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = songs.filter(song => {
+        const matchEra = activeEra === "전체" || song.era === activeEra;
+        const matchQuery =
+          !query ||
+          song.title.toLowerCase().includes(query) ||
+          song.note.toLowerCase().includes(query) ||
+          song.era.toLowerCase().includes(query);
+        return matchEra && matchQuery;
+      });
+
+      statsText.textContent = `총 ${filtered.length}곡이 표시되고 있습니다.`;
+      songGrid.innerHTML = "";
+
+      filtered.forEach((song, idx) => {
+        const key = `${song.era}-${song.title}-${idx}`;
+        const card = document.createElement("div");
+        card.className = "song-card" + (selectedSongKey === key ? " selected" : "");
+        card.onclick = () => selectSong(song, key);
+
+        const ytUrl = getYtUrl(song);
+        const sheetUrl = getSheetUrl(song);
+
+        card.innerHTML = `
+          <div>
+            <span class="badge">${song.era}</span>
+            <h3 class="song-title">${song.title}</h3>
+            <p class="song-note">${song.note}</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="${ytUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); selectSongByData('${song.era.replace(/'/g, "\\'")}', '${song.title.replace(/'/g, "\\'")}', '${song.note.replace(/'/g, "\\'")}', '${key.replace(/'/g, "\\'")}');">듣기 ▶</a>
+            <a class="btn" href="${sheetUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">악보 찾기 🎼</a>
+          </div>
+        `;
+        songGrid.appendChild(card);
+      });
+    }
+
+    window.selectSongByData = (era, title, note, key) => {
+      selectSong({ era, title, note }, key);
+    };
+
+    searchInput.addEventListener("input", renderSongs);
+    renderTabs();
+    renderSongs();
+  </script>
+</body>
+</html>
