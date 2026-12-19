@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-18T08:48:13+09:00",
+  "updated_at": "2026-12-19T10:00:23+09:00",
   "videos": [
     {
       "id": "5VlmOxDDUgY",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "Q8Ro3K1wReM",
+      "type": "short",
+      "title": "시편56:12 하나님이여 내가 주께 서원함이 있사온즉",
+      "raw_title": "[하루한말씀] 시편56:12 하나님이여 내가 주께 서원함이 있사온즉 #shorts, #예수님, #성경",
+      "published": "2026-12-18T10:15:15+00:00",
+      "date": "2026.12.18",
+      "url": "https://www.youtube.com/shorts/Q8Ro3K1wReM",
+      "thumbnail": "https://i.ytimg.com/vi/Q8Ro3K1wReM/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/Q8Ro3K1wReM/hqdefault.jpg"
+    },
     {
       "id": "VQfZ_2OM_HE",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/snlZlrQBP4s",
       "thumbnail": "https://i.ytimg.com/vi/snlZlrQBP4s/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/snlZlrQBP4s/hqdefault.jpg"
-    },
-    {
-      "id": "sF4XRUlW82Q",
-      "type": "short",
-      "title": "시편56:5 저희가 종일 내 말을 곡해하며",
-      "raw_title": "[하루한말씀] 시편56:5 저희가 종일 내 말을 곡해하며, #shorts, #예수님, #성경",
-      "published": "2026-12-11T13:00:51+00:00",
-      "date": "2026.12.11",
-      "url": "https://www.youtube.com/shorts/sF4XRUlW82Q",
-      "thumbnail": "https://i.ytimg.com/vi/sF4XRUlW82Q/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/sF4XRUlW82Q/hqdefault.jpg"
     }
   ]
 }
