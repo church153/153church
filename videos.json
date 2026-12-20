@@ -5,8 +5,21 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-19T10:00:23+09:00",
+  "updated_at": "2026-12-20T20:06:21+09:00",
   "videos": [
+    {
+      "id": "lov5Bt1mwtI",
+      "type": "video",
+      "title": "[전문] 시편 57편 하나님이여 내 마음이 확정되었고",
+      "raw_title": "[전문] 시편 57편 하나님이여 내 마음이 확정되었고, #예수님, #성경, #하나님",
+      "scripture": "시편 57편",
+      "published": "2026-12-20T10:00:22+00:00",
+      "date": "2026.12.20",
+      "speaker": "안이삭 목사",
+      "url": "https://www.youtube.com/watch?v=lov5Bt1mwtI",
+      "thumbnail": "https://i.ytimg.com/vi/lov5Bt1mwtI/maxresdefault.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/lov5Bt1mwtI/hqdefault.jpg"
+    },
     {
       "id": "5VlmOxDDUgY",
       "type": "video",
@@ -32,22 +45,20 @@
       "url": "https://www.youtube.com/watch?v=FApEtrT4iAM",
       "thumbnail": "https://i.ytimg.com/vi/FApEtrT4iAM/maxresdefault.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/FApEtrT4iAM/hqdefault.jpg"
-    },
-    {
-      "id": "pyErjYM_4ek",
-      "type": "video",
-      "title": "[전문] 시편 55편(2) 태고부터 계신 하나님이 들으시고",
-      "raw_title": "[전문] 시편 55편(2) 태고부터 계신 하나님이 들으시고, #성경, #예수님",
-      "scripture": "시편 55편(2)",
-      "published": "2026-11-30T04:52:57-08:00",
-      "date": "2026.11.30",
-      "speaker": "안이삭 목사",
-      "url": "https://www.youtube.com/watch?v=pyErjYM_4ek",
-      "thumbnail": "https://i.ytimg.com/vi/pyErjYM_4ek/maxresdefault.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/pyErjYM_4ek/hqdefault.jpg"
     }
   ],
   "shorts": [
+    {
+      "id": "PzXuam_iNCM",
+      "type": "short",
+      "title": "시편56:13 주께서 내 생명을 사망에서 건지셨음이라",
+      "raw_title": "[하루한말씀] 시편56:13 주께서 내 생명을 사망에서 건지셨음이라 #shorts, #예수님, #성경",
+      "published": "2026-12-19T10:15:03+00:00",
+      "date": "2026.12.19",
+      "url": "https://www.youtube.com/shorts/PzXuam_iNCM",
+      "thumbnail": "https://i.ytimg.com/vi/PzXuam_iNCM/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/PzXuam_iNCM/hqdefault.jpg"
+    },
     {
       "id": "Q8Ro3K1wReM",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/zSosn-0aiV4",
       "thumbnail": "https://i.ytimg.com/vi/zSosn-0aiV4/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/zSosn-0aiV4/hqdefault.jpg"
-    },
-    {
-      "id": "snlZlrQBP4s",
-      "type": "short",
-      "title": "시편56:6 저희가 내 생명을 엿보던 것과 같이",
-      "raw_title": "[하루한말씀] 시편56:6 저희가 내 생명을 엿보던 것과 같이, #shorts, #예수님, #성경",
-      "published": "2026-12-12T00:15:32+00:00",
-      "date": "2026.12.12",
-      "url": "https://www.youtube.com/shorts/snlZlrQBP4s",
-      "thumbnail": "https://i.ytimg.com/vi/snlZlrQBP4s/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/snlZlrQBP4s/hqdefault.jpg"
     }
   ]
 }
