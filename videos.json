@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-20T20:06:21+09:00",
+  "updated_at": "2026-12-22T10:00:22+09:00",
   "videos": [
     {
       "id": "lov5Bt1mwtI",
@@ -39,7 +39,7 @@
       "title": "[전문] 시편 56편(1) 혈육 있는 사람이 내게 어찌하리이까",
       "raw_title": "[전문] 시편 56편(1) 혈육 있는 사람이 내게 어찌하리이까, #성경, #예수님",
       "scripture": "시편 56편(1)",
-      "published": "2026-12-07T13:21:50+00:00",
+      "published": "2026-12-07T05:21:50-08:00",
       "date": "2026.12.07",
       "speaker": "안이삭 목사",
       "url": "https://www.youtube.com/watch?v=FApEtrT4iAM",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "wPK9ZSc3zAE",
+      "type": "short",
+      "title": "시편57(표제) 아둘람 굴의 노래, 메시아를 예표하는 다윗의 황금 시",
+      "raw_title": "[하루한말씀] 시편57(표제) 아둘람 굴의 노래, 메시아를 예표하는 다윗의 황금 시, #Shorts, #예수님, #성경, #하나님",
+      "published": "2026-12-21T10:00:11+00:00",
+      "date": "2026.12.21",
+      "url": "https://www.youtube.com/shorts/wPK9ZSc3zAE",
+      "thumbnail": "https://i.ytimg.com/vi/wPK9ZSc3zAE/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/wPK9ZSc3zAE/hqdefault.jpg"
+    },
     {
       "id": "PzXuam_iNCM",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/YVBCrKjX1fE",
       "thumbnail": "https://i.ytimg.com/vi/YVBCrKjX1fE/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/YVBCrKjX1fE/hqdefault.jpg"
-    },
-    {
-      "id": "zSosn-0aiV4",
-      "type": "short",
-      "title": "시편56:7 저희가 죄악을 짓고야 피하오리이까",
-      "raw_title": "[하루한말씀] 시편56:7 저희가 죄악을 짓고야 피하오리이까, #shorts, #예수님, #성경",
-      "published": "2026-12-14T12:42:36+00:00",
-      "date": "2026.12.14",
-      "url": "https://www.youtube.com/shorts/zSosn-0aiV4",
-      "thumbnail": "https://i.ytimg.com/vi/zSosn-0aiV4/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/zSosn-0aiV4/hqdefault.jpg"
     }
   ]
 }
