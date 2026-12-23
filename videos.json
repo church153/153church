@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-22T10:00:22+09:00",
+  "updated_at": "2026-12-23T10:00:23+09:00",
   "videos": [
     {
       "id": "lov5Bt1mwtI",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "foZApgnIpyg",
+      "type": "short",
+      "title": "시편57:1 주의 날개 그늘 아래로 피하시는 메시아의 간절한 기도",
+      "raw_title": "[하루한말씀] 시편57:1 주의 날개 그늘 아래로 피하시는 메시아의 간절한 기도, #Shorts, #예수님, #성경, #하나님",
+      "published": "2026-12-22T10:00:09+00:00",
+      "date": "2026.12.22",
+      "url": "https://www.youtube.com/shorts/foZApgnIpyg",
+      "thumbnail": "https://i.ytimg.com/vi/foZApgnIpyg/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/foZApgnIpyg/hqdefault.jpg"
+    },
     {
       "id": "wPK9ZSc3zAE",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/zJanxrcgDYk",
       "thumbnail": "https://i.ytimg.com/vi/zJanxrcgDYk/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/zJanxrcgDYk/hqdefault.jpg"
-    },
-    {
-      "id": "YVBCrKjX1fE",
-      "type": "short",
-      "title": "시편56:8 나의 유리함을 주께서 계수하셨으니",
-      "raw_title": "[하루한말씀] 시편56:8 나의 유리함을 주께서 계수하셨으니, #shorts, #예수님, #성경",
-      "published": "2026-12-15T10:05:44+00:00",
-      "date": "2026.12.15",
-      "url": "https://www.youtube.com/shorts/YVBCrKjX1fE",
-      "thumbnail": "https://i.ytimg.com/vi/YVBCrKjX1fE/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/YVBCrKjX1fE/hqdefault.jpg"
     }
   ]
 }
