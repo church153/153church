@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-23T10:00:23+09:00",
+  "updated_at": "2026-12-24T10:00:22+09:00",
   "videos": [
     {
       "id": "lov5Bt1mwtI",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "5_nZrSHUuE4",
+      "type": "short",
+      "title": "시편57:2 나를 위하여 모든 것을 이루시는 하나님께 드리는 구속의 기도",
+      "raw_title": "[하루한말씀] 시편57:2 나를 위하여 모든 것을 이루시는 하나님께 드리는 구속의 기도 #Shorts #예수님 #성경 #하나님",
+      "published": "2026-12-23T10:00:18+00:00",
+      "date": "2026.12.23",
+      "url": "https://www.youtube.com/shorts/5_nZrSHUuE4",
+      "thumbnail": "https://i.ytimg.com/vi/5_nZrSHUuE4/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/5_nZrSHUuE4/hqdefault.jpg"
+    },
     {
       "id": "foZApgnIpyg",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/VQfZ_2OM_HE",
       "thumbnail": "https://i.ytimg.com/vi/VQfZ_2OM_HE/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/VQfZ_2OM_HE/hqdefault.jpg"
-    },
-    {
-      "id": "zJanxrcgDYk",
-      "type": "short",
-      "title": "시편56:9 내가 아뢰는 날에 내 원수가 물러가리니",
-      "raw_title": "[하루한말씀] 시편56:9 내가 아뢰는 날에 내 원수가 물러가리니, #shorts, #예수님, #성경",
-      "published": "2026-12-16T14:00:48+00:00",
-      "date": "2026.12.16",
-      "url": "https://www.youtube.com/shorts/zJanxrcgDYk",
-      "thumbnail": "https://i.ytimg.com/vi/zJanxrcgDYk/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/zJanxrcgDYk/hqdefault.jpg"
     }
   ]
 }
