@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-25T21:14:09+09:00",
+  "updated_at": "2026-12-27T10:00:24+09:00",
   "videos": [
     {
       "id": "lov5Bt1mwtI",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "sNG0gfVpMNA",
+      "type": "short",
+      "title": "시편57:9 만민과 열방 중에 울려 퍼지는 부활의 감사와 찬양",
+      "raw_title": "[하루한말씀] 시편57:9 만민과 열방 중에 울려 퍼지는 부활의 감사와 찬양, #Shorts, #예수님, #성경, #하나님",
+      "published": "2026-12-26T10:00:32+00:00",
+      "date": "2026.12.26",
+      "url": "https://www.youtube.com/shorts/sNG0gfVpMNA",
+      "thumbnail": "https://i.ytimg.com/vi/sNG0gfVpMNA/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/sNG0gfVpMNA/hqdefault.jpg"
+    },
     {
       "id": "EFwHzYIehXk",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/wPK9ZSc3zAE",
       "thumbnail": "https://i.ytimg.com/vi/wPK9ZSc3zAE/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/wPK9ZSc3zAE/hqdefault.jpg"
-    },
-    {
-      "id": "PzXuam_iNCM",
-      "type": "short",
-      "title": "시편56:13 주께서 내 생명을 사망에서 건지셨음이라",
-      "raw_title": "[하루한말씀] 시편56:13 주께서 내 생명을 사망에서 건지셨음이라 #shorts, #예수님, #성경",
-      "published": "2026-12-19T10:15:03+00:00",
-      "date": "2026.12.19",
-      "url": "https://www.youtube.com/shorts/PzXuam_iNCM",
-      "thumbnail": "https://i.ytimg.com/vi/PzXuam_iNCM/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/PzXuam_iNCM/hqdefault.jpg"
     }
   ]
 }
