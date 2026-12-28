@@ -5,8 +5,21 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-27T10:00:24+09:00",
+  "updated_at": "2026-12-28T10:00:21+09:00",
   "videos": [
+    {
+      "id": "LtohPd-cgMw",
+      "type": "video",
+      "title": "시편 58편 | 소멸하여 가는 달팽이 같게 하시며",
+      "raw_title": "시편 58편 | 소멸하여 가는 달팽이 같게 하시며 #예수님 #성경 #하나님",
+      "scripture": "시편 58편",
+      "published": "2026-12-27T10:00:20+00:00",
+      "date": "2026.12.27",
+      "speaker": "안이삭 목사",
+      "url": "https://www.youtube.com/watch?v=LtohPd-cgMw",
+      "thumbnail": "https://i.ytimg.com/vi/LtohPd-cgMw/maxresdefault.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/LtohPd-cgMw/hqdefault.jpg"
+    },
     {
       "id": "lov5Bt1mwtI",
       "type": "video",
@@ -32,19 +45,6 @@
       "url": "https://www.youtube.com/watch?v=5VlmOxDDUgY",
       "thumbnail": "https://i.ytimg.com/vi/5VlmOxDDUgY/maxresdefault.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/5VlmOxDDUgY/hqdefault.jpg"
-    },
-    {
-      "id": "FApEtrT4iAM",
-      "type": "video",
-      "title": "[전문] 시편 56편(1) 혈육 있는 사람이 내게 어찌하리이까",
-      "raw_title": "[전문] 시편 56편(1) 혈육 있는 사람이 내게 어찌하리이까, #성경, #예수님",
-      "scripture": "시편 56편(1)",
-      "published": "2026-12-07T05:21:50-08:00",
-      "date": "2026.12.07",
-      "speaker": "안이삭 목사",
-      "url": "https://www.youtube.com/watch?v=FApEtrT4iAM",
-      "thumbnail": "https://i.ytimg.com/vi/FApEtrT4iAM/maxresdefault.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/FApEtrT4iAM/hqdefault.jpg"
     }
   ],
   "shorts": [
