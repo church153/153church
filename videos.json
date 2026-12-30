@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-29T10:00:24+09:00",
+  "updated_at": "2026-12-30T11:39:16+09:00",
   "videos": [
     {
       "id": "LtohPd-cgMw",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "qcMsGcJkH4M",
+      "type": "short",
+      "title": "시편58:3 태어날 때부터 하나님을 떠난 죄인",
+      "raw_title": "[하루한말씀] 시편58:3 태어날 때부터 하나님을 떠난 죄인 #Shorts #예수님 #성경 #하나님",
+      "published": "2026-12-29T10:00:27+00:00",
+      "date": "2026.12.29",
+      "url": "https://www.youtube.com/shorts/qcMsGcJkH4M",
+      "thumbnail": "https://i.ytimg.com/vi/qcMsGcJkH4M/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/qcMsGcJkH4M/hqdefault.jpg"
+    },
     {
       "id": "HdVEpJFdQh8",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/5_nZrSHUuE4",
       "thumbnail": "https://i.ytimg.com/vi/5_nZrSHUuE4/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/5_nZrSHUuE4/hqdefault.jpg"
-    },
-    {
-      "id": "foZApgnIpyg",
-      "type": "short",
-      "title": "시편57:1 주의 날개 그늘 아래로 피하시는 메시아의 간절한 기도",
-      "raw_title": "[하루한말씀] 시편57:1 주의 날개 그늘 아래로 피하시는 메시아의 간절한 기도, #Shorts, #예수님, #성경, #하나님",
-      "published": "2026-12-22T10:00:09+00:00",
-      "date": "2026.12.22",
-      "url": "https://www.youtube.com/shorts/foZApgnIpyg",
-      "thumbnail": "https://i.ytimg.com/vi/foZApgnIpyg/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/foZApgnIpyg/hqdefault.jpg"
     }
   ]
 }
