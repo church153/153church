@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2026-12-31T10:01:20+09:00",
+  "updated_at": "2027-01-01T10:00:23+09:00",
   "videos": [
     {
       "id": "LtohPd-cgMw",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "XbbyA4C7rPU",
+      "type": "short",
+      "title": "시편58:6 젊은 사자의 어금니를 꺾으시는 하나님",
+      "raw_title": "[하루한말씀] 시편58:6 젊은 사자의 어금니를 꺾으시는 하나님 #Shorts #예수님 #성경 #하나님",
+      "published": "2026-12-31T10:00:14+00:00",
+      "date": "2026.12.31",
+      "url": "https://www.youtube.com/shorts/XbbyA4C7rPU",
+      "thumbnail": "https://i.ytimg.com/vi/XbbyA4C7rPU/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/XbbyA4C7rPU/hqdefault.jpg"
+    },
     {
       "id": "ChavEg1RiZM",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/EFwHzYIehXk",
       "thumbnail": "https://i.ytimg.com/vi/EFwHzYIehXk/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/EFwHzYIehXk/hqdefault.jpg"
-    },
-    {
-      "id": "D7Wlba7fFcY",
-      "type": "short",
-      "title": "시편57:4 사자 같은 대적들 속에서도 구하신 아버지의 영광",
-      "raw_title": "[하루한말씀] 시편57:4 사자 같은 대적들 속에서도 구하신 아버지의 영광 #Shorts #예수님 #성경 #하나님",
-      "published": "2026-12-24T10:00:31+00:00",
-      "date": "2026.12.24",
-      "url": "https://www.youtube.com/shorts/D7Wlba7fFcY",
-      "thumbnail": "https://i.ytimg.com/vi/D7Wlba7fFcY/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/D7Wlba7fFcY/hqdefault.jpg"
     }
   ]
 }
