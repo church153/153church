@@ -5,7 +5,7 @@
     "name": "153교회",
     "url": "https://www.youtube.com/channel/UCOZmBl7EjtHdkLwxqOm923A"
   },
-  "updated_at": "2027-01-01T10:00:23+09:00",
+  "updated_at": "2027-01-02T10:00:24+09:00",
   "videos": [
     {
       "id": "LtohPd-cgMw",
@@ -48,6 +48,17 @@
     }
   ],
   "shorts": [
+    {
+      "id": "5MRWYmWkMPw",
+      "type": "short",
+      "title": "시편58:8 햇볕 아래 사라지는 달팽이 같은 악인",
+      "raw_title": "[하루한말씀] 시편58:8 햇볕 아래 사라지는 달팽이 같은 악인 #Shorts #예수님 #성경 #하나님",
+      "published": "2027-01-01T10:00:07+00:00",
+      "date": "2027.01.01",
+      "url": "https://www.youtube.com/shorts/5MRWYmWkMPw",
+      "thumbnail": "https://i.ytimg.com/vi/5MRWYmWkMPw/oar2.jpg",
+      "thumbnail_hq": "https://i.ytimg.com/vi/5MRWYmWkMPw/hqdefault.jpg"
+    },
     {
       "id": "XbbyA4C7rPU",
       "type": "short",
@@ -102,17 +113,6 @@
       "url": "https://www.youtube.com/shorts/sNG0gfVpMNA",
       "thumbnail": "https://i.ytimg.com/vi/sNG0gfVpMNA/oar2.jpg",
       "thumbnail_hq": "https://i.ytimg.com/vi/sNG0gfVpMNA/hqdefault.jpg"
-    },
-    {
-      "id": "EFwHzYIehXk",
-      "type": "short",
-      "title": "시편57:7 십자가 죽음 앞에서도 부활의 새벽을 깨우시는 예수님",
-      "raw_title": "[하루한말씀] 시편57:7 십자가 죽음 앞에서도 부활의 새벽을 깨우시는 예수님, #Shorts, #예수님, #성경, #하나님",
-      "published": "2026-12-25T10:00:20+00:00",
-      "date": "2026.12.25",
-      "url": "https://www.youtube.com/shorts/EFwHzYIehXk",
-      "thumbnail": "https://i.ytimg.com/vi/EFwHzYIehXk/oar2.jpg",
-      "thumbnail_hq": "https://i.ytimg.com/vi/EFwHzYIehXk/hqdefault.jpg"
     }
   ]
 }
